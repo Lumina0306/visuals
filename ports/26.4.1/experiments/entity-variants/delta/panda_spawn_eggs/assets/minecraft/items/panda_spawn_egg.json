@@ -1,0 +1,356 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:component",
+    "component": "minecraft:entity_data",
+    "cases": [
+      {
+        "when": "{id:'minecraft:panda',MainGene:'normal',HiddenGene:'normal'}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/panda_spawn_egg/normal"
+        }
+      },
+      {
+        "when": "{id:'minecraft:panda',MainGene:'aggressive',HiddenGene:'aggressive'}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/panda_spawn_egg/aggressive"
+        }
+      },
+      {
+        "when": "{id:'minecraft:panda',MainGene:'weak',HiddenGene:'weak'}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/panda_spawn_egg/weak"
+        }
+      },
+      {
+        "when": "{id:'minecraft:panda',MainGene:'lazy',HiddenGene:'lazy'}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/panda_spawn_egg/lazy"
+        }
+      },
+      {
+        "when": "{id:'minecraft:panda',MainGene:'worried',HiddenGene:'worried'}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/panda_spawn_egg/worried"
+        }
+      },
+      {
+        "when": "{id:'minecraft:panda',MainGene:'playful',HiddenGene:'playful'}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/panda_spawn_egg/playful"
+        }
+      },
+      {
+        "when": "{id:'minecraft:panda',MainGene:'brown',HiddenGene:'brown'}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/panda_spawn_egg/brown"
+        }
+      },
+      {
+        "when": "{id:'minecraft:panda',MainGene:'normal',HiddenGene:'aggressive'}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/panda_spawn_egg/generated/normal__aggressive"
+        }
+      },
+      {
+        "when": "{id:'minecraft:panda',MainGene:'normal',HiddenGene:'weak'}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/panda_spawn_egg/generated/normal__weak"
+        }
+      },
+      {
+        "when": "{id:'minecraft:panda',MainGene:'normal',HiddenGene:'lazy'}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/panda_spawn_egg/generated/normal__lazy"
+        }
+      },
+      {
+        "when": "{id:'minecraft:panda',MainGene:'normal',HiddenGene:'worried'}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/panda_spawn_egg/generated/normal__worried"
+        }
+      },
+      {
+        "when": "{id:'minecraft:panda',MainGene:'normal',HiddenGene:'playful'}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/panda_spawn_egg/generated/normal__playful"
+        }
+      },
+      {
+        "when": "{id:'minecraft:panda',MainGene:'normal',HiddenGene:'brown'}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/panda_spawn_egg/generated/normal__brown"
+        }
+      },
+      {
+        "when": "{id:'minecraft:panda',MainGene:'aggressive',HiddenGene:'normal'}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/panda_spawn_egg/generated/aggressive__normal"
+        }
+      },
+      {
+        "when": "{id:'minecraft:panda',MainGene:'aggressive',HiddenGene:'weak'}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/panda_spawn_egg/generated/aggressive__weak"
+        }
+      },
+      {
+        "when": "{id:'minecraft:panda',MainGene:'aggressive',HiddenGene:'lazy'}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/panda_spawn_egg/generated/aggressive__lazy"
+        }
+      },
+      {
+        "when": "{id:'minecraft:panda',MainGene:'aggressive',HiddenGene:'worried'}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/panda_spawn_egg/generated/aggressive__worried"
+        }
+      },
+      {
+        "when": "{id:'minecraft:panda',MainGene:'aggressive',HiddenGene:'playful'}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/panda_spawn_egg/generated/aggressive__playful"
+        }
+      },
+      {
+        "when": "{id:'minecraft:panda',MainGene:'aggressive',HiddenGene:'brown'}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/panda_spawn_egg/generated/aggressive__brown"
+        }
+      },
+      {
+        "when": "{id:'minecraft:panda',MainGene:'weak',HiddenGene:'normal'}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/panda_spawn_egg/generated/weak__normal"
+        }
+      },
+      {
+        "when": "{id:'minecraft:panda',MainGene:'weak',HiddenGene:'aggressive'}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/panda_spawn_egg/generated/weak__aggressive"
+        }
+      },
+      {
+        "when": "{id:'minecraft:panda',MainGene:'weak',HiddenGene:'lazy'}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/panda_spawn_egg/generated/weak__lazy"
+        }
+      },
+      {
+        "when": "{id:'minecraft:panda',MainGene:'weak',HiddenGene:'worried'}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/panda_spawn_egg/generated/weak__worried"
+        }
+      },
+      {
+        "when": "{id:'minecraft:panda',MainGene:'weak',HiddenGene:'playful'}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/panda_spawn_egg/generated/weak__playful"
+        }
+      },
+      {
+        "when": "{id:'minecraft:panda',MainGene:'weak',HiddenGene:'brown'}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/panda_spawn_egg/generated/weak__brown"
+        }
+      },
+      {
+        "when": "{id:'minecraft:panda',MainGene:'lazy',HiddenGene:'normal'}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/panda_spawn_egg/generated/lazy__normal"
+        }
+      },
+      {
+        "when": "{id:'minecraft:panda',MainGene:'lazy',HiddenGene:'aggressive'}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/panda_spawn_egg/generated/lazy__aggressive"
+        }
+      },
+      {
+        "when": "{id:'minecraft:panda',MainGene:'lazy',HiddenGene:'weak'}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/panda_spawn_egg/generated/lazy__weak"
+        }
+      },
+      {
+        "when": "{id:'minecraft:panda',MainGene:'lazy',HiddenGene:'worried'}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/panda_spawn_egg/generated/lazy__worried"
+        }
+      },
+      {
+        "when": "{id:'minecraft:panda',MainGene:'lazy',HiddenGene:'playful'}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/panda_spawn_egg/generated/lazy__playful"
+        }
+      },
+      {
+        "when": "{id:'minecraft:panda',MainGene:'lazy',HiddenGene:'brown'}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/panda_spawn_egg/generated/lazy__brown"
+        }
+      },
+      {
+        "when": "{id:'minecraft:panda',MainGene:'worried',HiddenGene:'normal'}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/panda_spawn_egg/generated/worried__normal"
+        }
+      },
+      {
+        "when": "{id:'minecraft:panda',MainGene:'worried',HiddenGene:'aggressive'}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/panda_spawn_egg/generated/worried__aggressive"
+        }
+      },
+      {
+        "when": "{id:'minecraft:panda',MainGene:'worried',HiddenGene:'weak'}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/panda_spawn_egg/generated/worried__weak"
+        }
+      },
+      {
+        "when": "{id:'minecraft:panda',MainGene:'worried',HiddenGene:'lazy'}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/panda_spawn_egg/generated/worried__lazy"
+        }
+      },
+      {
+        "when": "{id:'minecraft:panda',MainGene:'worried',HiddenGene:'playful'}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/panda_spawn_egg/generated/worried__playful"
+        }
+      },
+      {
+        "when": "{id:'minecraft:panda',MainGene:'worried',HiddenGene:'brown'}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/panda_spawn_egg/generated/worried__brown"
+        }
+      },
+      {
+        "when": "{id:'minecraft:panda',MainGene:'playful',HiddenGene:'normal'}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/panda_spawn_egg/generated/playful__normal"
+        }
+      },
+      {
+        "when": "{id:'minecraft:panda',MainGene:'playful',HiddenGene:'aggressive'}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/panda_spawn_egg/generated/playful__aggressive"
+        }
+      },
+      {
+        "when": "{id:'minecraft:panda',MainGene:'playful',HiddenGene:'weak'}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/panda_spawn_egg/generated/playful__weak"
+        }
+      },
+      {
+        "when": "{id:'minecraft:panda',MainGene:'playful',HiddenGene:'lazy'}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/panda_spawn_egg/generated/playful__lazy"
+        }
+      },
+      {
+        "when": "{id:'minecraft:panda',MainGene:'playful',HiddenGene:'worried'}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/panda_spawn_egg/generated/playful__worried"
+        }
+      },
+      {
+        "when": "{id:'minecraft:panda',MainGene:'playful',HiddenGene:'brown'}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/panda_spawn_egg/generated/playful__brown"
+        }
+      },
+      {
+        "when": "{id:'minecraft:panda',MainGene:'brown',HiddenGene:'normal'}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/panda_spawn_egg/generated/brown__normal"
+        }
+      },
+      {
+        "when": "{id:'minecraft:panda',MainGene:'brown',HiddenGene:'aggressive'}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/panda_spawn_egg/generated/brown__aggressive"
+        }
+      },
+      {
+        "when": "{id:'minecraft:panda',MainGene:'brown',HiddenGene:'weak'}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/panda_spawn_egg/generated/brown__weak"
+        }
+      },
+      {
+        "when": "{id:'minecraft:panda',MainGene:'brown',HiddenGene:'lazy'}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/panda_spawn_egg/generated/brown__lazy"
+        }
+      },
+      {
+        "when": "{id:'minecraft:panda',MainGene:'brown',HiddenGene:'worried'}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/panda_spawn_egg/generated/brown__worried"
+        }
+      },
+      {
+        "when": "{id:'minecraft:panda',MainGene:'brown',HiddenGene:'playful'}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/panda_spawn_egg/generated/brown__playful"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "minecraft:item/panda_spawn_egg"
+    }
+  }
+}

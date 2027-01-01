@@ -1,0 +1,314 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:component",
+    "component": "minecraft:entity_data",
+    "cases": [
+      {
+        "when": "{id:'minecraft:horse',Variant:0}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/horse_spawn_egg/white"
+        }
+      },
+      {
+        "when": "{id:'minecraft:horse',Variant:256}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/horse_spawn_egg/generated/white__blaze"
+        }
+      },
+      {
+        "when": "{id:'minecraft:horse',Variant:512}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/horse_spawn_egg/generated/white__white_field"
+        }
+      },
+      {
+        "when": "{id:'minecraft:horse',Variant:768}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/horse_spawn_egg/generated/white__white_spots"
+        }
+      },
+      {
+        "when": "{id:'minecraft:horse',Variant:1024}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/horse_spawn_egg/generated/white__black_dots"
+        }
+      },
+      {
+        "when": "{id:'minecraft:horse',Variant:1}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/horse_spawn_egg/creamy"
+        }
+      },
+      {
+        "when": "{id:'minecraft:horse',Variant:257}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/horse_spawn_egg/generated/creamy__blaze"
+        }
+      },
+      {
+        "when": "{id:'minecraft:horse',Variant:513}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/horse_spawn_egg/generated/creamy__white_field"
+        }
+      },
+      {
+        "when": "{id:'minecraft:horse',Variant:769}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/horse_spawn_egg/generated/creamy__white_spots"
+        }
+      },
+      {
+        "when": "{id:'minecraft:horse',Variant:1025}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/horse_spawn_egg/generated/creamy__black_dots"
+        }
+      },
+      {
+        "when": "{id:'minecraft:horse',Variant:2}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/horse_spawn_egg/chestnut"
+        }
+      },
+      {
+        "when": "{id:'minecraft:horse',Variant:258}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/horse_spawn_egg/generated/chestnut__blaze"
+        }
+      },
+      {
+        "when": "{id:'minecraft:horse',Variant:514}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/horse_spawn_egg/generated/chestnut__white_field"
+        }
+      },
+      {
+        "when": "{id:'minecraft:horse',Variant:770}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/horse_spawn_egg/generated/chestnut__white_spots"
+        }
+      },
+      {
+        "when": "{id:'minecraft:horse',Variant:1026}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/horse_spawn_egg/generated/chestnut__black_dots"
+        }
+      },
+      {
+        "when": "{id:'minecraft:horse',Variant:3}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/horse_spawn_egg/brown"
+        }
+      },
+      {
+        "when": "{id:'minecraft:horse',Variant:259}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/horse_spawn_egg/generated/brown__blaze"
+        }
+      },
+      {
+        "when": "{id:'minecraft:horse',Variant:515}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/horse_spawn_egg/generated/brown__white_field"
+        }
+      },
+      {
+        "when": "{id:'minecraft:horse',Variant:771}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/horse_spawn_egg/generated/brown__white_spots"
+        }
+      },
+      {
+        "when": "{id:'minecraft:horse',Variant:1027}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/horse_spawn_egg/generated/brown__black_dots"
+        }
+      },
+      {
+        "when": "{id:'minecraft:horse',Variant:4}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/horse_spawn_egg/black"
+        }
+      },
+      {
+        "when": "{id:'minecraft:horse',Variant:260}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/horse_spawn_egg/generated/black__blaze"
+        }
+      },
+      {
+        "when": "{id:'minecraft:horse',Variant:516}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/horse_spawn_egg/generated/black__white_field"
+        }
+      },
+      {
+        "when": "{id:'minecraft:horse',Variant:772}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/horse_spawn_egg/generated/black__white_spots"
+        }
+      },
+      {
+        "when": "{id:'minecraft:horse',Variant:1028}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/horse_spawn_egg/generated/black__black_dots"
+        }
+      },
+      {
+        "when": "{id:'minecraft:horse',Variant:5}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/horse_spawn_egg/gray"
+        }
+      },
+      {
+        "when": "{id:'minecraft:horse',Variant:261}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/horse_spawn_egg/generated/gray__blaze"
+        }
+      },
+      {
+        "when": "{id:'minecraft:horse',Variant:517}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/horse_spawn_egg/generated/gray__white_field"
+        }
+      },
+      {
+        "when": "{id:'minecraft:horse',Variant:773}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/horse_spawn_egg/generated/gray__white_spots"
+        }
+      },
+      {
+        "when": "{id:'minecraft:horse',Variant:1029}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/horse_spawn_egg/generated/gray__black_dots"
+        }
+      },
+      {
+        "when": "{id:'minecraft:horse',Variant:6}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/horse_spawn_egg/dark_brown"
+        }
+      },
+      {
+        "when": "{id:'minecraft:horse',Variant:262}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/horse_spawn_egg/generated/dark_brown__blaze"
+        }
+      },
+      {
+        "when": "{id:'minecraft:horse',Variant:518}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/horse_spawn_egg/generated/dark_brown__white_field"
+        }
+      },
+      {
+        "when": "{id:'minecraft:horse',Variant:774}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/horse_spawn_egg/generated/dark_brown__white_spots"
+        }
+      },
+      {
+        "when": "{id:'minecraft:horse',Variant:1030}",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/horse_spawn_egg/generated/dark_brown__black_dots"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:select",
+      "property": "minecraft:component",
+      "component": "minecraft:horse/variant",
+      "cases": [
+        {
+          "when": "white",
+          "model": {
+            "type": "minecraft:model",
+            "model": "minecraft:item/horse_spawn_egg/white"
+          }
+        },
+        {
+          "when": "creamy",
+          "model": {
+            "type": "minecraft:model",
+            "model": "minecraft:item/horse_spawn_egg/creamy"
+          }
+        },
+        {
+          "when": "chestnut",
+          "model": {
+            "type": "minecraft:model",
+            "model": "minecraft:item/horse_spawn_egg/chestnut"
+          }
+        },
+        {
+          "when": "brown",
+          "model": {
+            "type": "minecraft:model",
+            "model": "minecraft:item/horse_spawn_egg/brown"
+          }
+        },
+        {
+          "when": "black",
+          "model": {
+            "type": "minecraft:model",
+            "model": "minecraft:item/horse_spawn_egg/black"
+          }
+        },
+        {
+          "when": "gray",
+          "model": {
+            "type": "minecraft:model",
+            "model": "minecraft:item/horse_spawn_egg/gray"
+          }
+        },
+        {
+          "when": "dark_brown",
+          "model": {
+            "type": "minecraft:model",
+            "model": "minecraft:item/horse_spawn_egg/dark_brown"
+          }
+        }
+      ],
+      "fallback": {
+        "type": "minecraft:model",
+        "model": "minecraft:item/horse_spawn_egg"
+      }
+    }
+  }
+}
