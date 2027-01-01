@@ -1,0 +1,8 @@
+Visuals 2.0.2 by Thanos — unofficial Minecraft Java 26.4.1 port
+Original: https://modrinth.com/mod/visuals (CC BY-SA 4.0; original license retained).
+Changes: exact pack format 104.0; migrate 34 tropical fish palettes; rebuild combined item atlas;
+replace armor_trims component with supplied Visual: Armor Trims 4.3 by Thanos;
+update tipped-arrow potion predicate objects; migrate 11 original explorer map icons to their own item IDs;
+use fixed original default markings tint (4603950) on those icons; ordinary and new map types use vanilla;
+remove 65 editor backup files. No new art for newly added items.
+Static validation only; actual Minecraft rendering and registry codecs not tested.

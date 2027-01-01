@@ -5,6 +5,22 @@
   <a href="https://discord.gg/x8n6RmP78V" target="_blank"><img src="https://github.com/Thanos1716/pixel-consistency/wiki/images/discord-singular_vector.svg" alt="Discord"></a>
 </center>
 
+## Fork development and attribution
+
+This is the Minecraft 26.4.1 development fork maintained by
+[Lumina0306](https://github.com/Lumina0306). The original
+[Visuals](https://github.com/Thanos1716/visuals) project, its assets,
+and upstream contributions retain their original authorship and licenses.
+
+- Original project: Thanos1716 and upstream contributors.
+- Fork implementation (new code and generated assets): ChatGPT (OpenAI).
+- Fork maintainer, design direction, review and integration: Lumina0306.
+
+New implementation work in this fork is primarily AI-generated, not merely
+AI-assisted. The Git author name `ChatGPT (OpenAI)` and the address
+`chatgpt@example.invalid` are attribution metadata, not an official OpenAI
+GitHub account, bot, signature or endorsement. This is an independent fork.
+
 ## FAQ
 
 ### What is this?
