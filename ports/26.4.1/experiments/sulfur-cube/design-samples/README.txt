@@ -1,0 +1,1 @@
+16x16 RGBA design samples only. Egg files identical to prior sharp sample. A: original shape, all eyes in original positions. B: head two pixels taller, eyes and face translated, bucket body shortened two rows. Empty state is vanilla. Not a deployable resource pack.

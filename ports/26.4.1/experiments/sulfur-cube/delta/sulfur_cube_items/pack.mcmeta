@@ -1,0 +1,13 @@
+{
+  "pack": {
+    "description": "Sulfur cube egg samples (experimental)",
+    "min_format": [
+      104,
+      0
+    ],
+    "max_format": [
+      104,
+      0
+    ]
+  }
+}

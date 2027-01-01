@@ -1,0 +1,20 @@
+{
+  "write": [
+    "sulfur_cube_items/assets/minecraft/items/sulfur_cube_spawn_egg.json",
+    "sulfur_cube_items/assets/minecraft/models/item/visuals_port/sulfur_cube_spawn_egg/blue_ice.json",
+    "sulfur_cube_items/assets/minecraft/models/item/visuals_port/sulfur_cube_spawn_egg/diamond_block.json",
+    "sulfur_cube_items/assets/minecraft/models/item/visuals_port/sulfur_cube_spawn_egg/oak_planks.json",
+    "sulfur_cube_items/assets/minecraft/models/item/visuals_port/sulfur_cube_spawn_egg/stone.json",
+    "sulfur_cube_items/assets/minecraft/models/item/visuals_port/sulfur_cube_spawn_egg/tnt.json",
+    "sulfur_cube_items/assets/minecraft/textures/item/visuals_port/sulfur_cube_spawn_egg/blue_ice.png",
+    "sulfur_cube_items/assets/minecraft/textures/item/visuals_port/sulfur_cube_spawn_egg/diamond_block.png",
+    "sulfur_cube_items/assets/minecraft/textures/item/visuals_port/sulfur_cube_spawn_egg/oak_planks.png",
+    "sulfur_cube_items/assets/minecraft/textures/item/visuals_port/sulfur_cube_spawn_egg/stone.png",
+    "sulfur_cube_items/assets/minecraft/textures/item/visuals_port/sulfur_cube_spawn_egg/tnt.png",
+    "sulfur_cube_items/pack.mcmeta"
+  ],
+  "delete": [],
+  "add_overlays": [
+    "sulfur_cube_items"
+  ]
+}
