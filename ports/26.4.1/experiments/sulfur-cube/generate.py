@@ -17,6 +17,7 @@ from collections import defaultdict
 from pathlib import Path
 from zipfile import ZipFile
 from PIL import Image, ImageDraw, ImageFont
+import shape
 
 ROOT = Path(__file__).resolve().parent
 VERSION = '26.4.1'
@@ -48,9 +49,10 @@ SPECIAL = {
     'piglin_head': ('entity/piglin/piglin', (8, 8, 16, 16)),
     'dragon_head': ('entity/enderdragon/dragon', (128, 32, 144, 48)),
 }
-OVERRIDES = {'tnt': 'block/tnt_side'}
-# Names that represent placeable items but do not have the same block registry ID.
-# Opt-in via --extra-items; --scope items also covers all such IDs.
+OVERRIDES = {'tnt': 'block/tnt_side', 'powder_snow_bucket': 'block/powder_snow'}
+# Additional BlockItem registrations with a different item/block ID, confirmed
+# in 26.4.1 Items.class (including SolidBucketItem, a BlockItem subclass).
+BLOCK_ITEM_ALIASES = frozenset("beetroot_seeds carrot cocoa_beans glow_berries melon_seeds pitcher_pod potato powder_snow_bucket pumpkin_seeds redstone string sweet_berries torchflower_seeds wheat_seeds".split())
 ID_RE = re.compile(r'^[a-z0-9_./-]+$')
 
 
@@ -116,12 +118,15 @@ class Assets:
     @staticmethod
     def resolve_texture(value, textures):
         seen = set()
+        if isinstance(value,str) and value in textures and not value.startswith('#'):
+            value='#'+value
         while isinstance(value, str) and value.startswith('#'):
             key = value[1:]
             if key in seen:
                 return None
             seen.add(key)
             value = textures.get(key)
+        if isinstance(value, dict): value=value.get('sprite')
         return rid(value)
 
     def item_model_refs(self, node):
@@ -253,9 +258,9 @@ def sample(item, mat, w, h):
     return mat.resize((w,h), Image.Resampling.NEAREST)
 
 
-def compose(form, item, base, mat):
+def compose(form, item, base, mat, projected=False):
     (x0,y0,w,h), mask, levels = STENCILS[form]
-    body = sample(item,mat,w,h)
+    body = shape.downsample(mat,w,h) if projected else sample(item,mat,w,h)
     out = base.copy()
     allowed = set()
     for yy,row in enumerate(mask):
@@ -273,6 +278,11 @@ def compose(form, item, base, mat):
     assert all(out.getpixel((x,y))==base.getpixel((x,y)) for y in range(16) for x in range(16) if (x,y) not in allowed)
     if form=='bucket': assert all(out.getpixel(p)==base.getpixel(p) for p in EYES)
     return out
+
+
+def compose_material(item, bases, mat, projected=False):
+    """Never enlarge a sparse texture to a square. Preserve its empty pixels."""
+    return mat, {f:compose(f,item,b,mat,projected) for f,b in bases.items()}, False
 
 
 def registry_list(value):
@@ -397,7 +407,7 @@ def generate(args):
         candidates=pinned_candidates()
         if not survival<=candidates:
             raise ValueError('Unexpected survival IDs outside pinned block candidates: '+str(sorted(survival-candidates)))
-        selected=candidates if args.scope=='all' else survival if args.scope=='survival' else pinned_items()
+        selected=candidates | BLOCK_ITEM_ALIASES if args.scope=='all' else survival if args.scope=='survival' else pinned_items()
         extras=read_extras(args.extra_items)
         if extras-pinned_items():
             raise ValueError('Extra IDs must be registered 26.4.1 items: '+str(sorted(extras-pinned_items())))
@@ -410,21 +420,52 @@ def generate(args):
         if not args.registry_from_assets and (len(items)!=1685 or len(blocks)!=1308):
             raise ValueError(f'Unexpected 26.4.1 registry counts: items={len(items)}, blocks={len(blocks)}')
         if args.scope=='survival': selected=survival
-        elif args.scope=='all': selected=items & blocks
+        elif args.scope=='all': selected=(items & blocks) | (BLOCK_ITEM_ALIASES & items)
         else: selected=items
         extras=read_extras(args.extra_items)
         if extras-items: raise ValueError(f'Unknown extra item IDs: {sorted(extras-items)}')
         selected=(selected|extras|survival) & items if args.scope!='survival' else selected|extras
     bases={form:assets.image(f'item/{name}').copy() for form,name in FORMS.items()}
     if any(im.size!=(16,16) for im in bases.values()):raise ValueError('Unexpected vanilla base sprite size')
-    records={};mats={};sprites={k:{} for k in FORMS};unresolved=[];invisible=[]
+    records={};mats={};sprites={k:{} for k in FORMS};unresolved=[];invisible=[];sparse_fitted=[]
+    modes=defaultdict(list); nonblocks=[]; block_candidates=pinned_candidates()
     for name in sorted(selected):
+        block=shape.ALIASES.get(name,name)
+        # Wheat grain is an Item (not a BlockItem) despite sharing the crop's ID.
+        if name=='wheat' or (name not in block_candidates and name not in BLOCK_ITEM_ALIASES):
+            nonblocks.append(name);continue
         mat,tex,why=assets.material(name)
         records[name]={'id':f'minecraft:{name}','survival':name in survival,'texture':tex,'source':why}
+        refs=shape.state_models(assets,block)
+        # Mock assets and unusual blockstates can supply geometry in the inventory model.
+        if not refs:
+            definition=assets.read_json(f'assets/minecraft/items/{name}.json') or {}
+            refs=[{'model':r} for r in assets.item_model_refs(definition.get('model'))][:1]
+        projected=False
+        if name in shape.INVISIBLE:
+            mat=Image.new('RGBA',(16,16));mode='invisible_block';why='no baked visible block geometry (runtime check pending)'
+        elif name in SAMPLES or shape.full_cube(assets,refs) or name.endswith('shulker_box'):
+            mode='full_cube_material'
+        else:
+            geom=shape.render(assets,refs,block)
+            if geom.getbbox():
+                mat=geom;projected=True;mode='block_projection';why='placed model projection: '+block+'; '+', '.join(str(r.get('model')) for r in refs)
+            elif mat is not None and (special:=shape.special_projection(name,mat)) is not None:
+                mat=special;projected=True;mode='special_approximation';why+='; approximate special-model silhouette'
+            elif mat is not None:
+                # A real vanilla item texture is a fallback, not a fabricated square.
+                icon=assets.image('item/'+name)
+                if icon is not None and icon.getbbox():
+                    mat=icon;projected=True;mode='item_icon_fallback';why='vanilla inventory icon fallback; inspect in game'
+                else:
+                    mat=None;mode='unresolved';why='no visible geometry or documented special silhouette'
+            else:mode='unresolved'
+        records[name]['source']=why; modes[mode].append(name)
         if mat is None:
             unresolved.append(name);continue
+        mat, composed, fitted=compose_material(name,bases,mat,projected)
         mats[name]=mat
-        for form in FORMS:sprites[form][name]=compose(form,name,bases[form],mat)
+        for form in FORMS:sprites[form][name]=composed[form]
         if any(sprites[f][name].tobytes()==bases[f].tobytes() for f in FORMS):invisible.append(name)
     approved=json.loads((ROOT/'approved-pixels.json').read_text(encoding='utf-8'))
     reference_check={}
@@ -440,10 +481,10 @@ def generate(args):
         raise ValueError('Use a staging directory, not the active experiment delta.')
     output.mkdir(parents=True)
     counts=write_delta(output,records,sprites)
-    report={'minecraft':VERSION,'scope':args.scope,'registry_source':registry_source,'candidate_count':len(selected),'generated_count':len(selected)-len(unresolved),'survival_count':len(selected&survival),'unresolved':unresolved,'matches_empty_in_one_or_both_forms':invisible,'forms':counts,'approved_reference_pixel_match':reference_check,'notes':['Representative texture, not full 3D item rendering.','Identical visuals share one PNG/model; different block IDs still have distinct cases.','Unresolved content falls back to vanilla; no fabricated art.','Model select matches the default count-one ItemStack; custom components/counts and client codec require in-game tests.']}
+    report={'minecraft':VERSION,'scope':args.scope,'registry_source':registry_source,'candidate_count':len(selected),'generated_count':len(mats),'nonblock_empty_fallback':nonblocks,'render_modes':{k:len(v) for k,v in modes.items()},'mode_ids':dict(modes),'survival_count':len(selected&survival),'unresolved':unresolved,'sparse_material_fitted':sparse_fitted,'matches_empty_in_one_or_both_forms':invisible,'forms':counts,'approved_reference_pixel_match':reference_check,'notes':['Full cube material preserved; other baked geometry projected orthographically. Special models and state selection are approximations.','Identical visuals share one PNG/model; different block IDs still have distinct cases.','Unresolved content falls back to vanilla; no fabricated art.','Model select matches the default count-one ItemStack; custom components/counts and client codec require in-game tests.']}
     dump(output/'report.json',report)
     with (output/'materials.csv').open('w',encoding='utf-8-sig',newline='') as f:
-        w=csv.DictWriter(f,fieldnames=['id','survival','texture','source','egg_model','bucket_model']);w.writeheader();w.writerows(records.values())
+        w=csv.DictWriter(f,fieldnames=['id','survival','texture','source','egg_model','bucket_model'],lineterminator='\n');w.writeheader();w.writerows(records.values())
     commands=[f'/give @s minecraft:{id}' for id in FORMS.values()]
     commands += [f'/give @s minecraft:{id}[minecraft:sulfur_cube_content={{id:"minecraft:{n}"}}]' for n in sorted(mats) for id in FORMS.values()]
     (output/'test-commands.txt').write_text('\n'.join(commands)+'\n',encoding='utf-8')

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/visuals_port/sulfur_cube_spawn_egg/green_banner"
+  }
+}
