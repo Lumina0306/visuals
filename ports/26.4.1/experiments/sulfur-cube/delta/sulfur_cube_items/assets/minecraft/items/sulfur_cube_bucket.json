@@ -1,0 +1,58 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:component",
+    "component": "minecraft:sulfur_cube_content",
+    "cases": [
+      {
+        "when": {
+          "id": "minecraft:blue_ice"
+        },
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/visuals_port/sulfur_cube_bucket/blue_ice"
+        }
+      },
+      {
+        "when": {
+          "id": "minecraft:diamond_block"
+        },
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/visuals_port/sulfur_cube_bucket/diamond_block"
+        }
+      },
+      {
+        "when": {
+          "id": "minecraft:oak_planks"
+        },
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/visuals_port/sulfur_cube_bucket/oak_planks"
+        }
+      },
+      {
+        "when": {
+          "id": "minecraft:stone"
+        },
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/visuals_port/sulfur_cube_bucket/stone"
+        }
+      },
+      {
+        "when": {
+          "id": "minecraft:tnt"
+        },
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/visuals_port/sulfur_cube_bucket/tnt"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "minecraft:item/sulfur_cube_bucket"
+    }
+  }
+}

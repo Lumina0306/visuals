@@ -6,11 +6,11 @@
     "cases": [
       {
         "when": {
-          "id": "minecraft:oak_planks"
+          "id": "minecraft:blue_ice"
         },
         "model": {
           "type": "minecraft:model",
-          "model": "minecraft:item/visuals_port/sulfur_cube_spawn_egg/oak_planks"
+          "model": "minecraft:item/visuals_port/sulfur_cube_spawn_egg/blue_ice"
         }
       },
       {
@@ -24,20 +24,11 @@
       },
       {
         "when": {
-          "id": "minecraft:tnt"
+          "id": "minecraft:oak_planks"
         },
         "model": {
           "type": "minecraft:model",
-          "model": "minecraft:item/visuals_port/sulfur_cube_spawn_egg/tnt"
-        }
-      },
-      {
-        "when": {
-          "id": "minecraft:blue_ice"
-        },
-        "model": {
-          "type": "minecraft:model",
-          "model": "minecraft:item/visuals_port/sulfur_cube_spawn_egg/blue_ice"
+          "model": "minecraft:item/visuals_port/sulfur_cube_spawn_egg/oak_planks"
         }
       },
       {
@@ -47,6 +38,15 @@
         "model": {
           "type": "minecraft:model",
           "model": "minecraft:item/visuals_port/sulfur_cube_spawn_egg/stone"
+        }
+      },
+      {
+        "when": {
+          "id": "minecraft:tnt"
+        },
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/visuals_port/sulfur_cube_spawn_egg/tnt"
         }
       }
     ],
